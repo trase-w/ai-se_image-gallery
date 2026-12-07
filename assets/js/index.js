@@ -4,6 +4,10 @@ import { renderCarouselView } from "./carousel.js";
 const homeSection = document.querySelector("#home");
 const carouselSection = document.querySelector("#carousel");
 const notFoundSection = document.querySelector("#not-found");
+const modalEl = document.querySelector("#confirmation-modal");
+const cancelBtn = modalEl.querySelector(".modal__btn_type_cancel");
+const confirmBtn = modalEl.querySelector(".modal__btn_type_confirm");
+let currentImageEl = null;
 
 function renderHomeView() {
   homeSection.style.display = "block";
@@ -28,7 +32,8 @@ function renderHomeView() {
 
     const deleteBtn = cloneEl.querySelector(".gallery__btn_type_delete");
     deleteBtn.addEventListener("click", () => {
-      cloneEl.remove();
+      currentImageEl = cloneEl;
+      modalEl.classList.add("modal_visible");
     });
 
     return cloneEl;
@@ -69,3 +74,14 @@ function router() {
 
 window.addEventListener("DOMContentLoaded", router);
 window.addEventListener("hashchange", router);
+
+cancelBtn.addEventListener("click", () => {
+  modalEl.classList.remove("modal_visible");
+  currentImageEl = null;
+});
+
+confirmBtn.addEventListener("click", () => {
+  currentImageEl.remove();
+  modalEl.classList.remove("modal_visible");
+  currentImageEl = null;
+});
